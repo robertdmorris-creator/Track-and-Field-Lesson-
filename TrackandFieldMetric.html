@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track & Field: An Interactive Metric Lesson</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .lesson-section {
+            background-color: white;
+            border-radius: 1rem;
+            padding: 2.5rem; /* Increased padding */
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 1px solid #e5e7eb;
+        }
+        .lesson-header {
+            font-size: 2rem; /* Increased size */
+            font-weight: 700;
+            color: #1e40af;
+            border-bottom: 2px solid #dbeafe;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .btn {
+            padding: 1rem 2rem; /* Increased padding */
+            border-radius: 0.75rem; /* Larger radius */
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 1.25rem; /* Increased font size */
+        }
+        .btn-blue {
+            background-color: #3b82f6;
+            color: white;
+        }
+        .btn-blue:hover {
+            background-color: #2563eb;
+        }
+        .input-field {
+            border: 2px solid #d1d5db;
+            border-radius: 0.5rem;
+            padding: 0.75rem 1rem; /* Increased padding */
+            width: 150px; /* Increased width */
+            text-align: center;
+            cursor: pointer;
+            font-size: 1.25rem; /* Increased font size */
+        }
+        .input-field.correct {
+            border-color: #22c55e;
+            background-color: #f0fdf4;
+        }
+        .input-field.incorrect {
+            border-color: #ef4444;
+            background-color: #fef2f2;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            text-align: center;
+            padding: 1rem; /* Increased padding */
+            border: 1px solid #e5e7eb;
+            font-size: 1.25rem; /* Increased font size */
+        }
+        th {
+            background-color: #f3f4f6;
+        }
+        .numpad-btn {
+            height: 60px; /* Increased size */
+            font-size: 1.5rem; /* Increased size */
+            font-weight: 600;
+            border-radius: 0.5rem;
+            background-color: #f3f4f6;
+            border: 1px solid #d1d5db;
+            transition: background-color 0.2s;
+        }
+        .numpad-btn:active {
+            background-color: #d1d5db;
+        }
+        #numpad-header {
+            cursor: move;
+            user-select: none;
+        }
+        .sub-question {
+            margin-top: 2rem; /* Increased spacing */
+            padding-left: 1rem;
+            font-size: 1.25rem; /* Increased font size */
+        }
+        .btn-fullscreen {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background-color: white;
+            border-radius: 9999px;
+            padding: 0.75rem;
+            cursor: pointer;
+            border: 2px solid #d1d5db;
+            z-index: 100;
+        }
+        .btn-fullscreen:hover {
+            background-color: #f3f4f6;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="max-w-6xl mx-auto p-4 md:p-8 relative">
+        <button id="fullscreen-btn" class="btn-fullscreen" title="Toggle Fullscreen">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+            </svg>
+        </button>
+
+        <header class="text-center mb-12">
+            <h1 class="text-5xl md:text-6xl font-bold text-gray-800">Track & Field</h1>
+            <p class="text-2xl text-gray-500 mt-2">An Interactive Lesson on Metric Conversions</p>
+        </header>
+
+        <!-- Section 1: Engage -->
+        <section id="engage" class="lesson-section">
+            <h2 class="lesson-header">Part 1: Engage - Would You Rather?</h2>
+            <div class="text-center">
+                <!-- Image with overlaid emojis -->
+                <div class="relative w-full max-w-2xl mx-auto mb-6">
+                    <img src="https://images.unsplash.com/photo-1598992147138-1eb1e54452c2?q=80&w=1600&auto-format&fit=crop" alt="A running track" class="rounded-lg w-full object-cover h-64">
+                    <div class="absolute top-1/2 left-1/4 -translate-x-1/2 -translate-y-1/2 text-center">
+                        <span class="text-6xl">🏃</span>
+                        <p class="text-lg font-bold text-white bg-black bg-opacity-60 rounded-md px-2 py-1">1 km</p>
+                    </div>
+                    <div class="absolute top-1/2 right-1/4 translate-x-1/2 -translate-y-1/2 text-center">
+                        <span class="text-6xl">🏃</span>
+                        <p class="text-lg font-bold text-white bg-black bg-opacity-60 rounded-md px-2 py-1">1000 m</p>
+                    </div>
+                </div>
+                <p class="text-2xl mb-4">Would you rather run a race that is...</p>
+                <div class="flex justify-center items-center gap-6">
+                    <div class="text-center">
+                        <button class="btn btn-blue text-xl" onclick="vote('km')">1 kilometer (km) long</button>
+                        <p class="text-3xl font-bold mt-2">Votes: <span id="km-votes">0</span></p>
+                    </div>
+                    <p class="text-3xl font-bold self-center">OR</p>
+                    <div class="text-center">
+                        <button class="btn btn-blue text-xl" onclick="vote('m')">1,000 meters (m) long</button>
+                        <p class="text-3xl font-bold mt-2">Votes: <span id="m-votes">0</span></p>
+                    </div>
+                </div>
+                <div class="mt-8">
+                    <button class="btn btn-blue" onclick="revealEngage()">Reveal Answer</button>
+                </div>
+                <div id="engage-reveal" class="hidden mt-6 bg-blue-100 border-l-4 border-blue-500 text-blue-700 p-4 rounded-r-lg text-xl">
+                    <p class="font-bold">They are the same distance!</p>
+                    <p>In the metric system, "kilo" means 1,000. So, 1 kilometer is exactly the same as 1,000 meters. Let's explore this more!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Explore -->
+        <section id="explore" class="lesson-section">
+            <h2 class="lesson-header">Part 2: Explore - Racing the Track</h2>
+            <p class="mb-4 text-xl">A standard running track is 400 meters long. But how long is that in smaller units? Let's find out how multiplying by powers of 10 helps us convert.</p>
+            
+            <div class="overflow-x-auto">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Meters (m)</th>
+                            <th>Centimeters (cm)</th>
+                            <th>Millimeters (mm)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td><input type="text" id="exp-1-cm" class="input-field" onclick="openNumpad(this)" readonly data-check-info='{"func": "checkGeneric", "args": ["exp-1-cm", 100]}'></td>
+                            <td><input type="text" id="exp-1-mm" class="input-field" onclick="openNumpad(this)" readonly data-check-info='{"func": "checkGeneric", "args": ["exp-1-mm", 1000]}'></td>
+                        </tr>
+                        <tr>
+                            <td>10</td>
+                            <td><input type="text" id="exp-10-cm" class="input-field" onclick="openNumpad(this)" readonly data-check-info='{"func": "checkGeneric", "args": ["exp-10-cm", 1000]}'></td>
+                            <td><input type="text" id="exp-10-mm" class="input-field" onclick="openNumpad(this)" readonly data-check-info='{"func": "checkGeneric", "args": ["exp-10-mm", 10000]}'></td>
+                        </tr>
+                        <tr>
+                            <td>100 (or 10²)</td>
+                            <td><input type="text" id="exp-100-cm" class="input-field" onclick="openNumpad(this)" readonly data-check-info='{"func": "checkGeneric", "args": ["exp-100-cm", 10000]}'></td>
+                            <td><input type="text" id="exp-100-mm" class="input-field" onclick="openNumpad(this)" readonly data-check-info='{"func": "checkGeneric", "args": ["exp-100-mm", 100000]}'></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="sub-question">
+                 <p>How many centimeters (cm) and millimeters (mm) would the 400-meter (m) track be?</p>
+                 <p class="mt-2">400 m = <input type="text" id="exp-400-cm" class="input-field" onclick="openNumpad(this)" readonly data-check-info='{"func": "checkGeneric", "args": ["exp-400-cm", 40000]}'> cm</p>
+                 <p class="mt-2">400 m = <input type="text" id="exp-400-mm" class="input-field" onclick="openNumpad(this)" readonly data-check-info='{"func": "checkGeneric", "args": ["exp-400-mm", 400000]}'> mm</p>
+            </div>
+        </section>
+
+        <!-- Section 3: Apply -->
+        <section id="apply" class="lesson-section">
+            <h2 class="lesson-header">Part 3: Apply - The Broad Jump</h2>
+            <div class="text-center text-8xl mb-6">🤸‍♂️</div>
+            <p class="mb-4 text-xl">Three students competed in the standing broad jump. Their results are in the table below. Convert their jumps from meters to centimeters to see how they did!</p>
+            
+            <table>
+                 <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Distance (meters)</th>
+                        <th>Distance (centimeters)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Mai</td>
+                        <td>1.61 m</td>
+                        <td><input type="text" id="apply-mai-cm" class="input-field" onclick="openNumpad(this)" readonly data-check-info='{"func": "checkApply", "args": []}'> cm</td>
+                    </tr>
+                    <tr>
+                        <td>Tyler</td>
+                        <td>1.43 m</td>
+                        <td><input type="text" id="apply-tyler-cm" class="input-field" onclick="openNumpad(this)" readonly data-check-info='{"func": "checkApply", "args": []}'> cm</td>
+                    </tr>
+                    <tr>
+                        <td>Clare</td>
+                        <td>1.57 m</td>
+                        <td><input type="text" id="apply-clare-cm" class="input-field" onclick="openNumpad(this)" readonly data-check-info='{"func": "checkApply", "args": []}'> cm</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="sub-question">
+                <p><strong>1.</strong> The average jump for a 5th grader is <strong>148 cm</strong>. Which students jumped at or above the average?</p>
+                <p id="apply-feedback-1" class="mt-2 font-semibold h-6 text-blue-800"></p>
+            </div>
+            <div class="sub-question">
+                <p><strong>2.</strong> The world record is 337 cm. Jada says that's more than Mai and Clare jumped combined. Do you agree?</p>
+                <p class="mt-2">Mai + Clare = <input type="text" id="apply-combined" class="input-field" onclick="openNumpad(this)" readonly data-check-info='{"func": "checkGeneric", "args": ["apply-combined", 318]}'> cm. So, Jada is <span id="apply-agree" class="font-bold">...</span></p>
+            </div>
+            <div class="sub-question">
+                <p><strong>3.</strong> Tyler wants his jump to sound more impressive. How far is his jump in millimeters?</p>
+                <p class="mt-2">1.43 m = <input type="text" id="apply-tyler-mm" class="input-field" onclick="openNumpad(this)" readonly data-check-info='{"func": "checkGeneric", "args": ["apply-tyler-mm", 1430]}'> mm.</p>
+            </div>
+        </section>
+
+        <!-- Section 4: Reflect -->
+        <section id="reflect" class="lesson-section">
+            <h2 class="lesson-header">Part 4: Reflect - Making Connections</h2>
+            <p class="mb-4 text-xl">In your math journal (or the box below), explain how converting metric measurements is related to multiplying and dividing by powers of ten. Give an example!</p>
+            <textarea class="w-full h-32 p-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 text-lg" placeholder="Type your thoughts here..."></textarea>
+        </section>
+
+        <!-- Section 5: Formative Assessment -->
+        <section id="assessment" class="lesson-section">
+            <h2 class="lesson-header">Part 5: Formative Assessment</h2>
+            <div class="space-y-8 text-xl">
+                <div>
+                    <p><strong>1. How many centimeters are in each measurement?</strong></p>
+                    <p class="mt-2">a. 0.12 m = <input type="text" id="asm-1a" class="input-field" onclick="openNumpad(this)" readonly data-check-info='{"func": "checkGeneric", "args": ["asm-1a", 12]}'> cm</p>
+                    <p class="mt-2">b. 3.5 m = <input type="text" id="asm-1b" class="input-field" onclick="openNumpad(this)" readonly data-check-info='{"func": "checkGeneric", "args": ["asm-1b", 350]}'> cm</p>
+                    <p class="mt-2">c. 19 m = <input type="text" id="asm-1c" class="input-field" onclick="openNumpad(this)" readonly data-check-info='{"func": "checkGeneric", "args": ["asm-1c", 1900]}'> cm</p>
+                </div>
+                <div>
+                    <p><strong>2. How many millimeters are in each measurement?</strong></p>
+                    <p class="mt-2">a. 3 m = <input type="text" id="asm-2a" class="input-field" onclick="openNumpad(this)" readonly data-check-info='{"func": "checkGeneric", "args": ["asm-2a", 3000]}'> mm</p>
+                    <p class="mt-2">b. 37 m = <input type="text" id="asm-2b" class="input-field" onclick="openNumpad(this)" readonly data-check-info='{"func": "checkGeneric", "args": ["asm-2b", 37000]}'> mm</p>
+                    <p class="mt-2">c. 1,915 m = <input type="text" id="asm-2c" class="input-field" onclick="openNumpad(this)" readonly data-check-info='{"func": "checkGeneric", "args": ["asm-2c", 1915000]}'> mm</p>
+                </div>
+                <div>
+                    <p><strong>3. How is place value related to converting in the metric system?</strong></p>
+                     <textarea class="w-full h-24 p-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 text-lg" placeholder="Type your explanation here..."></textarea>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Number Pad -->
+    <div id="numpad-container" class="hidden fixed top-20 right-5 z-50">
+        <div class="bg-gray-200 rounded-lg shadow-xl w-full max-w-[250px]">
+            <div id="numpad-header" class="p-2 bg-gray-300 rounded-t-lg">
+                <h3 class="font-bold text-center text-gray-700">Number Pad</h3>
+            </div>
+            <div id="numpad" class="grid grid-cols-3 gap-2 p-2">
+                <button class="numpad-btn" onclick="appendNumpad('1')">1</button>
+                <button class="numpad-btn" onclick="appendNumpad('2')">2</button>
+                <button class="numpad-btn" onclick="appendNumpad('3')">3</button>
+                <button class="numpad-btn" onclick="appendNumpad('4')">4</button>
+                <button class="numpad-btn" onclick="appendNumpad('5')">5</button>
+                <button class="numpad-btn" onclick="appendNumpad('6')">6</button>
+                <button class="numpad-btn" onclick="appendNumpad('7')">7</button>
+                <button class="numpad-btn" onclick="appendNumpad('8')">8</button>
+                <button class="numpad-btn" onclick="appendNumpad('9')">9</button>
+                <button class="numpad-btn" onclick="backspaceNumpad()">&larr;</button>
+                <button class="numpad-btn" onclick="appendNumpad('0')">0</button>
+                <button class="numpad-btn bg-blue-500 text-white" onclick="closeNumpad()">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let kmVotes = 0;
+        let mVotes = 0;
+        let activeInput = null;
+        const fullscreenBtn = document.getElementById('fullscreen-btn');
+        
+        // --- Vote Functions ---
+        function vote(choice) {
+            if (choice === 'km') {
+                kmVotes++;
+                document.getElementById('km-votes').textContent = kmVotes;
+            } else if (choice === 'm') {
+                mVotes++;
+                document.getElementById('m-votes').textContent = mVotes;
+            }
+        }
+
+        function revealEngage() {
+            document.getElementById('engage-reveal').classList.remove('hidden');
+        }
+
+        // --- Numpad Functions ---
+        const numpadContainer = document.getElementById('numpad-container');
+
+        function openNumpad(inputElement) {
+            activeInput = inputElement;
+            numpadContainer.classList.remove('hidden');
+        }
+
+        function closeNumpad() {
+            if (activeInput) {
+                const checkInfo = JSON.parse(activeInput.dataset.checkInfo);
+                if (checkInfo && typeof window[checkInfo.func] === 'function') {
+                    window[checkInfo.func].apply(null, checkInfo.args);
+                }
+            }
+            activeInput = null;
+            numpadContainer.classList.add('hidden');
+        }
+
+        function appendNumpad(value) {
+            if (!activeInput) return;
+            activeInput.value += value;
+        }
+
+        function backspaceNumpad() {
+            if (!activeInput) return;
+            activeInput.value = activeInput.value.slice(0, -1);
+        }
+
+        // --- Fullscreen Function ---
+        function toggleFullScreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+        fullscreenBtn.addEventListener('click', toggleFullScreen);
+
+
+        // --- Draggable Numpad ---
+        dragElement(numpadContainer);
+
+        function dragElement(elmnt) {
+            let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
+            const header = document.getElementById("numpad-header");
+
+            const dragMouseDown = (e) => {
+                e.preventDefault();
+                let clientX = e.clientX;
+                let clientY = e.clientY;
+                if (e.touches) { clientX = e.touches[0].clientX; clientY = e.touches[0].clientY; }
+                pos3 = clientX;
+                pos4 = clientY;
+                document.onmouseup = closeDragElement;
+                document.onmousemove = elementDrag;
+                document.ontouchend = closeDragElement;
+                document.ontouchmove = elementDrag;
+            };
+
+            if (header) {
+                header.onmousedown = dragMouseDown;
+                header.ontouchstart = dragMouseDown;
+            }
+
+            const elementDrag = (e) => {
+                e.preventDefault();
+                let clientX = e.clientX;
+                let clientY = e.clientY;
+                if (e.touches) { clientX = e.touches[0].clientX; clientY = e.touches[0].clientY; }
+                pos1 = pos3 - clientX;
+                pos2 = pos4 - clientY;
+                pos3 = clientX;
+                pos4 = clientY;
+                elmnt.style.top = (elmnt.offsetTop - pos2) + "px";
+                elmnt.style.left = (elmnt.offsetLeft - pos1) + "px";
+            };
+
+            const closeDragElement = () => {
+                document.onmouseup = null;
+                document.onmousemove = null;
+                document.ontouchend = null;
+                document.ontouchmove = null;
+            };
+        }
+
+        // --- Answer Checking Functions ---
+        function checkGeneric(elementId, correctAnswer) {
+            const inputEl = document.getElementById(elementId);
+             if (Number(inputEl.value) === correctAnswer) {
+                inputEl.classList.remove('incorrect');
+                inputEl.classList.add('correct');
+            } else if (inputEl.value === '') {
+                inputEl.classList.remove('correct', 'incorrect');
+            } else {
+                inputEl.classList.remove('correct');
+                inputEl.classList.add('incorrect');
+            }
+            // Special check for the "agree" question
+            if(elementId === 'apply-combined') {
+                 document.getElementById('apply-agree').textContent = (337 > Number(inputEl.value)) ? 'correct' : 'incorrect';
+            }
+        }
+
+        function checkApply() {
+            // Check individual answers
+            checkGeneric('apply-mai-cm', 161);
+            checkGeneric('apply-tyler-cm', 143);
+            checkGeneric('apply-clare-cm', 157);
+
+            // Check for challenge question
+            const maiVal = document.getElementById('apply-mai-cm').value;
+            const tylerVal = document.getElementById('apply-tyler-cm').value;
+            const clareVal = document.getElementById('apply-clare-cm').value;
+            
+            if (maiVal == 161 && tylerVal == 143 && clareVal == 157) {
+                document.getElementById('apply-feedback-1').textContent = "Awesome! Mai and Clare jumped above the average of 148 cm.";
+            } else {
+                 document.getElementById('apply-feedback-1').textContent = "";
+            }
+        }
+    </script>
+
+</body>
+</html>
+
